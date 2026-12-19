@@ -4,30 +4,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sajun Kumar &amp; Ajishma — Wedding Invitation</title>
-  <meta name="description" content="You are invited to the wedding of Sajun Kumar & Ajishma on 31 January 2027.">
+  <title>Sajun Kumar &amp; Ajishma — Wedding Reception Invitation</title>
+  <meta name="description" content="You are invited to the wedding reception of Sajun Kumar & Ajishma on 31 January 2027 (5:00 PM – 9:00 PM) at Hi Land Convention Centre, Kozhikode.">
   <meta name="color-scheme" content="light">
 
   <!-- Social Media & Messaging Preview (WhatsApp, Instagram, Facebook, iMessage) -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Sajun Kumar &amp; Ajishma Wedding">
+  <meta property="og:site_name" content="Sajun Kumar &amp; Ajishma Wedding Reception">
   <meta property="og:url" content="https://sajun-ajishma.vercel.app/">
-  <meta property="og:title" content="Sajun Kumar &amp; Ajishma — Wedding Invitation">
-  <meta property="og:description" content="You are invited to the wedding of Sajun Kumar &amp; Ajishma on 31 January 2027.">
+  <meta property="og:title" content="Sajun Kumar &amp; Ajishma — Wedding Reception">
+  <meta property="og:description" content="You are invited to the wedding reception of Sajun Kumar &amp; Ajishma on 31 January 2027 (5:00 PM – 9:00 PM) at Hi Land Convention Centre, Kozhikode.">
   <meta property="og:image" content="https://sajun-ajishma.vercel.app/preview.jpg?v=2">
   <meta property="og:image:url" content="https://sajun-ajishma.vercel.app/preview.jpg?v=2">
   <meta property="og:image:secure_url" content="https://sajun-ajishma.vercel.app/preview.jpg?v=2">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1072">
   <meta property="og:image:height" content="1422">
-  <meta property="og:image:alt" content="Sajun Kumar &amp; Ajishma Wedding Invitation">
+  <meta property="og:image:alt" content="Sajun Kumar &amp; Ajishma Wedding Reception Invitation">
   <meta itemprop="image" content="https://sajun-ajishma.vercel.app/preview.jpg?v=2">
   <link rel="image_src" href="https://sajun-ajishma.vercel.app/preview.jpg?v=2">
 
   <!-- Twitter / X Card Preview -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sajun Kumar &amp; Ajishma — Wedding Invitation">
-  <meta name="twitter:description" content="You are invited to the wedding of Sajun Kumar &amp; Ajishma on 31 January 2027.">
+  <meta name="twitter:title" content="Sajun Kumar &amp; Ajishma — Wedding Reception">
+  <meta name="twitter:description" content="You are invited to the wedding reception of Sajun Kumar &amp; Ajishma on 31 January 2027 (5:00 PM – 9:00 PM) at Hi Land Convention Centre, Kozhikode.">
   <meta name="twitter:image" content="https://sajun-ajishma.vercel.app/preview.jpg?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -853,15 +853,17 @@
       date: { full: "31 January 2027", day: "Sunday", num: "31", month: "January 2027", dots: "31 • 01 • 2027", dotted: "31.01.2027", malayalam: "17 Makaram 1202" },
       time: "10:20 AM – 11:00 AM",
       reception: {
-        venue: "Hi Land Convention Centre, Kozhikode",
+        venue: "Hi Land Convention Centre",
+        place: "Kozhikode",
         date: "31 January 2027",
         time: "5:00 PM – 9:00 PM",
         map: "https://www.google.com/maps/place/Hi+Land+Convention+Centre/@11.3966566,75.9211575,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba669ceefb5a6a1:0x39a91ed547cfd93a!8m2!3d11.3966566!4d75.9237324!16s%2Fg%2F11fr76t_7c?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
       },
       venue: { name: "Vayugraham, Poyil House", place: "Poyil House, Iruvad, Unnikulam", map: "" },
-      tagline: "A celebration of love, family & togetherness",
+      tagline: "Wedding Reception · 5:00 PM – 9:00 PM",
       quotes: ["Our love began as a story, and today we make a promise to turn it into forever.", "A beautiful marriage is not something you find, it is something you build together."],
-      invite: "We cordially invite your gracious presence and blessings on the auspicious occasion of the wedding ceremony of Sajun Kumar & Ajishma.",
+      invite: "With joyous hearts, we cordially invite your gracious presence and blessings at the wedding reception of Sajun Kumar & Ajishma.",
+      ceremonyNote: "The wedding ceremony will be held earlier in the morning (10:20 AM – 11:00 AM) as an intimate gathering with close family. We warmly look forward to celebrating with you at the evening reception.",
       families: [
         { title: "Groom's Parents", names: "Manoj Kumar & Sindhu Manoj", lines: ["Karakkunnummal House", "Kizhakkoth, Koduvally"] },
         { title: "Bride's Parents", names: "Santhosh & Bindu", lines: ["Poyyil House", "Iyyad, Unnikullam"] }
@@ -926,30 +928,26 @@
 </section>
 
 <section class="alt"><div class="wrap">
-  <p class="label r">The wedding day</p>
+  <p class="label r">Wedding Reception</p>
   <div class="daynum r">${D.num}</div>
   <div class="month r">${D.month.toUpperCase()}</div>
   <div class="day r" style="margin-top:10px">${D.day}</div>
   <div class="rule line-x r"></div>
-  <div class="time r">${W.time}</div>
+  <div class="time r">${R.time}</div>
   <div class="small r" style="margin-top:6px">${D.malayalam}</div>
 </div></section>
 
 <section><div class="wrap">
-  <p class="label r">The venue</p>
+  <p class="label r">Reception Venue</p>
   <div class="r">${pin}</div>
-  <h2 class="big r">${V.name}</h2>
-  <p class="small r" style="margin-top:10px;font-size:1rem">${V.place}</p>
-  ${V.map ? `<p style="margin-top:26px" class="r"><a class="btn" href="${V.map}" target="_blank" rel="noopener noreferrer">View Map</a></p>` : ''}
+  <h2 class="big r" style="font-size:clamp(1.9rem,6vw,2.7rem)">${R.venue}</h2>
+  <p class="small r" style="margin-top:10px;font-size:1rem">${R.place}</p>
+  ${R.map ? `<p style="margin-top:26px" class="r"><a class="btn" href="${R.map}" target="_blank" rel="noopener noreferrer">View Map</a></p>` : ''}
 </div></section>
 
 <section class="alt"><div class="wrap">
-  <p class="label r">Reception</p>
-  <h2 class="big r" style="font-size:clamp(1.9rem,6vw,2.6rem)">${R.venue}</h2>
-  <div class="rule line-x r"></div>
-  <div class="time r">${R.date}</div>
-  <p class="small r" style="margin-top:8px;font-size:1rem">${R.time}</p>
-  ${R.map ? `<p style="margin-top:26px" class="r"><a class="btn" href="${R.map}" target="_blank" rel="noopener noreferrer">View Map</a></p>` : ''}
+  <p class="label r">The Ceremony</p>
+  <p class="note r" style="margin-top:0;max-width:34ch;margin-inline:auto;line-height:1.7">${W.ceremonyNote}</p>
 </div></section>
 
 <section><div class="wrap">
