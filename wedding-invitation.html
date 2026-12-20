@@ -524,7 +524,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 35%;
+      object-position: 18% 35%;
       opacity: .16;
       filter: saturate(.85);
       pointer-events: none;
@@ -720,6 +720,38 @@
       margin-top: 8px
     }
 
+    .cd {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 360px;
+      margin: 28px auto 0
+    }
+
+    .cd-item {
+      border: 1px solid var(--gold-soft);
+      border-radius: 6px;
+      padding: 12px 6px;
+      background: rgba(250, 246, 238, .65)
+    }
+
+    .cd-num {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      line-height: 1.1;
+      font-weight: 400;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums
+    }
+
+    .cd-lbl {
+      font-size: .62rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-top: 4px
+    }
+
     .pin {
       width: 22px;
       height: 22px;
@@ -863,7 +895,7 @@
       tagline: "Wedding Reception · 5:00 PM – 9:00 PM",
       quotes: ["Our love began as a story, and today we make a promise to turn it into forever.", "A beautiful marriage is not something you find, it is something you build together."],
       invite: "With joyous hearts, we cordially invite your gracious presence and blessings at the wedding reception of Sajun & Ajishma.",
-      ceremonyNote: "The wedding ceremony will be held earlier in the morning (10:20 AM – 11:00 AM) at Vadhugraham, Poyil House as an intimate gathering with close family. We warmly look forward to celebrating with you at the evening reception.",
+      ceremonyNote: "The wedding ceremony will be held earlier in the morning (10:20 AM – 11:00 AM) at Vadhugraham, Poyil House. We warmly look forward to celebrating with you at the evening reception.",
       families: [
         { title: "Groom's Parents", names: "Manoj Kumar & Sindhu Manoj", lines: ["Karakkunnummal House", "Kizhakkoth, Koduvally"] },
         { title: "Bride's Parents", names: "Santhosh & Beena", lines: ["Poyyil House", "Iyyad, Unnikullam"] }
@@ -934,7 +966,7 @@
   <div class="day r" style="margin-top:10px">${D.day}</div>
   <div class="rule line-x r"></div>
   <div class="time r">${R.time}</div>
-  <div class="small r" style="margin-top:6px">${D.malayalam}</div>
+  <div class="cd r" id="countdown" aria-live="off"></div>
 </div></section>
 
 <section><div class="wrap">
@@ -948,6 +980,7 @@
 <section class="alt"><div class="wrap">
   <p class="label r">The Ceremony</p>
   <p class="note r" style="margin-top:0;max-width:34ch;margin-inline:auto;line-height:1.7">${W.ceremonyNote}</p>
+  <div class="small r" style="margin-top:16px">${D.malayalam}</div>
 </div></section>
 
 <section><div class="wrap">
@@ -999,6 +1032,51 @@ ${W.compliments && W.compliments.length ? `<section><div class="wrap">
 </div>` }
     document.getElementById('fmono').textContent = W.footMono;
     document.getElementById('fdate').textContent = D.dotted;
+
+    /* ===== Countdown ===== */
+    (function initCountdown() {
+      const el = document.getElementById('countdown');
+      if (!el) return;
+      const pad = n => String(n).padStart(2, '0');
+      const render = (d, h, m, s) => {
+        el.innerHTML = [
+          [String(d), 'Days'],
+          [pad(h), 'Hours'],
+          [pad(m), 'Mins'],
+          [pad(s), 'Secs']
+        ].map(([v, l]) => `<div class="cd-item"><div class="cd-num">${v}</div><div class="cd-lbl">${l}</div></div>`).join('');
+      };
+      const getRemaining = () => {
+        if (typeof Temporal !== 'undefined') {
+          const tz = 'Asia/Kolkata';
+          const target = Temporal.PlainDate.from('2027-01-31').toPlainDateTime('17:00:00').toZonedDateTime(tz);
+          const now = Temporal.Now.zonedDateTimeISO(tz);
+          const dur = now.until(target, { largestUnit: 'day', smallestUnit: 'second' });
+          if (dur.sign <= 0) return null;
+          return [dur.days, dur.hours, dur.minutes, dur.seconds];
+        }
+        const diff = Math.floor((Date.UTC(2027, 0, 31, 11, 30, 0) - Date.now()) / 1000);
+        if (diff <= 0) return null;
+        return [
+          Math.floor(diff / 86400),
+          Math.floor((diff % 86400) / 3600),
+          Math.floor((diff % 3600) / 60),
+          diff % 60
+        ];
+      };
+      const tick = () => {
+        const rem = getRemaining();
+        if (!rem) {
+          el.outerHTML = '<p class="note r in" style="margin-top:24px">The celebration has begun</p>';
+          return false;
+        }
+        render(...rem);
+        return true;
+      };
+      if (tick()) {
+        const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 1000);
+      }
+    })();
 
     /* ===== Scroll reveal ===== */
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
