@@ -524,7 +524,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 24%;
+      object-position: 50% 35%;
       opacity: .16;
       filter: saturate(.85);
       pointer-events: none;
@@ -872,7 +872,7 @@
       compliments: ["Shamej", "Divya", "Sandra", "Adish", "Devananda"]
     };
     const PHOTOS = {
-      preloader: "/image%20copy%202.png",
+      preloader: "/image%20copy%205.png",
       hero: "/image%20copy%203.png",
       galleryA: "/image.png",
       galleryB: "/image%20copy.png"
@@ -883,7 +883,7 @@
     const D = W.date, V = W.venue, R = W.reception;
     document.getElementById('app').innerHTML = `
 <section id="hero">
-  ${PHOTOS.preloader ? `<img class="hero-bg" src="${PHOTOS.preloader}" alt="" aria-hidden="true" width="867" height="1280" fetchpriority="high" decoding="async">` : ''}
+  ${PHOTOS.preloader ? `<img class="hero-bg" src="${PHOTOS.preloader}" alt="" aria-hidden="true" width="1065" height="1420" fetchpriority="high" decoding="async">` : ''}
   <div class="mono seq" style="--i:0">${W.monogram}</div>
   <h1 class="names"><span class="seq" style="--i:1;display:block">${W.groomFirst}</span><span class="amp seq" style="--i:2">&amp;</span><span class="seq" style="--i:3;display:block">${W.brideFirst}</span></h1>
   <div class="date seq" style="--i:4">${D.full}</div>
